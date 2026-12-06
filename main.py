@@ -17,7 +17,17 @@ SENTENCE = (
 )
 
 
+def _validate_sentence(sentence):
+    if not isinstance(sentence, str) or not 1 <= len(sentence) <= 200:
+        raise ValueError("sentence must be 1-200 characters")
+    if "\n" in sentence or "\r" in sentence:
+        raise ValueError("sentence must be a single line")
+    if sentence != sentence.strip():
+        raise ValueError("sentence must not have leading or trailing whitespace")
+
+
 def main():
+    _validate_sentence(SENTENCE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     if not os.path.isdir(output_dir):
         os.makedirs(output_dir)
